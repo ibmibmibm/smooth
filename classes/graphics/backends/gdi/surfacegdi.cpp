@@ -401,7 +401,7 @@ S::Int S::GUI::SurfaceGDI::SetText(const String &iString, const Rect &iRect, con
 			 */
 			SetTextAlign(paintContext, TA_LEFT);
 
-			DrawTextEx(paintContext, line, -1, &wRect, DT_EXPANDTABS | DT_NOPREFIX | (rightToLeft.GetRightToLeft() ? DT_RIGHT : DT_LEFT) | (rtlCharacters ? DT_RTLREADING : 0), NIL);
+			DrawTextEx(paintContext, line, -1, &wRect, DT_EXPANDTABS | DT_NOPREFIX | (rightToLeft.GetRightToLeft() ? DT_RIGHT : DT_LEFT) | (rightToLeft.IsTextRightToLeft(line) ? DT_RTLREADING : 0), NIL);
 		}
 
 		rect.top += lineHeight;

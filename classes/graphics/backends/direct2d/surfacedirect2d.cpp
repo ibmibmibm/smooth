@@ -589,11 +589,9 @@ S::Int S::GUI::SurfaceDirect2D::SetText(const String &string, const Rect &iRect,
 		{
 			Int	 lineLength = line.Length();
 
-			/* Check for right to left characters in text.
+			/* Get base direction of text.
 			 */
-			Bool	 rtlCharacters = False;
-
-			for (Int i = 0; i < lineLength; i++) if (line[i] >= 0x0590 && line[i] <= 0x08FF) { rtlCharacters = True; break; }
+			Bool	 rtlText = rightToLeft.IsTextRightToLeft(line);
 
 			/* Create text layout and draw text.
 			 */
@@ -608,8 +606,8 @@ S::Int S::GUI::SurfaceDirect2D::SetText(const String &string, const Rect &iRect,
 
 				/* Align text to the right on right to left surfaces.
 				 */
-				layout->SetReadingDirection(rtlCharacters ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);
-				layout->SetTextAlignment(rightToLeft.GetRightToLeft() == rtlCharacters ? DWRITE_TEXT_ALIGNMENT_LEADING : DWRITE_TEXT_ALIGNMENT_TRAILING);
+				layout->SetReadingDirection(rtlText ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);
+				layout->SetTextAlignment(rightToLeft.GetRightToLeft() == rtlText ? DWRITE_TEXT_ALIGNMENT_LEADING : DWRITE_TEXT_ALIGNMENT_TRAILING);
 
 				layout->SetUnderline(font.GetStyle() & Font::Underline, range);
 				layout->SetStrikethrough(font.GetStyle() & Font::StrikeOut, range);

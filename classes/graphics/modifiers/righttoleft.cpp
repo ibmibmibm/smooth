@@ -10,6 +10,8 @@
 
 #include "righttoleft.h"
 
+#include <smooth/i18n/unicode.h>
+
 S::GUI::RightToLeftModifier::RightToLeftModifier()
 {
 	surfaceSize = Size(0, 0);
@@ -62,4 +64,20 @@ S::Void S::GUI::RightToLeftModifier::SetRightToLeft(Bool nRightToLeft)
 S::Bool S::GUI::RightToLeftModifier::GetRightToLeft() const
 {
 	return rightToLeft;
+}
+
+S::Bool S::GUI::RightToLeftModifier::IsTextRightToLeft(const String &text) const
+{
+	/* The first strong character decides on left to right surfaces.
+	 */
+	if (!rightToLeft) return I18n::Unicode::IsRightToLeft(text);
+
+	/* On right to left surfaces, any right to left character makes the text
+	 * right to left. Translations can start with a Latin name, for example.
+	 */
+	Int	 length = text.Length();
+
+	for (Int i = 0; i < length; i++) if (text[i] >= 0x0590 && text[i] <= 0x08FF) return True;
+
+	return False;
 }

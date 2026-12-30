@@ -20,6 +20,18 @@ S::Bool S::I18n::Unicode::IsBidiMark(wchar_t character)
 	       (character >= 0x2066 && character <= 0x2069));	// LRI, RLI, FSI, PDI
 }
 
+S::Bool S::I18n::Unicode::IsRightToLeft(const String &string)
+{
+	for (Int i = 0; i < string.Length(); i++)
+	{
+		FriBidiCharType	 type = fribidi_get_bidi_type(string[i]);
+
+		if (FRIBIDI_IS_LETTER(type)) return FRIBIDI_IS_RTL(type) ? True : False;
+	}
+
+	return False;
+}
+
 S::String S::I18n::Unicode::IsolateString(const String &string)
 {
 	/* Find the first strong character, skipping

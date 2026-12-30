@@ -364,23 +364,18 @@ S::Int S::GUI::SurfaceGDIPlus::SetText(const String &iString, const Rect &iRect,
 
 	foreach (const String &line, lines)
 	{
-		Int	 lineLength = line.Length();
-
-		/* Check for right to left characters in text.
+		/* Get base direction of text.
 		 */
-		Bool	 rtlCharacters = False;
-
-		for (Int i = 0; i < lineLength; i++) if (line[i] >= 0x0590 && line[i] <= 0x08FF) { rtlCharacters = True; break; }
+		Bool		 rtlText = rightToLeft.IsTextRightToLeft(line);
 
 		Rect		 tRect = rightToLeft.TranslateRect(rect);
 		Gdiplus::RectF	 gdip_rect(tRect.left, tRect.top + baseline, tRect.GetWidth() + 2, tRect.GetHeight());
 
-		if (rtlCharacters) gdip_format.SetFormatFlags(Gdiplus::StringFormatFlagsNoWrap | Gdiplus::StringFormatFlagsDirectionRightToLeft);
-		else		   gdip_format.SetFormatFlags(Gdiplus::StringFormatFlagsNoWrap);
+		if (rtlText) gdip_format.SetFormatFlags(Gdiplus::StringFormatFlagsNoWrap | Gdiplus::StringFormatFlagsDirectionRightToLeft);
+		else	     gdip_format.SetFormatFlags(Gdiplus::StringFormatFlagsNoWrap);
 
-		if ((!rtlCharacters &&  rightToLeft.GetRightToLeft()) ||
-		    ( rtlCharacters && !rightToLeft.GetRightToLeft())) gdip_format.SetAlignment(Gdiplus::StringAlignmentFar);
-		else						       gdip_format.SetAlignment(Gdiplus::StringAlignmentNear);
+		if (rtlText != rightToLeft.GetRightToLeft()) gdip_format.SetAlignment(Gdiplus::StringAlignmentFar);
+		else					     gdip_format.SetAlignment(Gdiplus::StringAlignmentNear);
 
 		paintContext->DrawString(line, -1, &gdip_font, gdip_rect, &gdip_format, &gdip_brush);
 

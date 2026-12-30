@@ -27,6 +27,12 @@ namespace smooth
 				 */
 				static Bool	 IsBidiMark(wchar_t);
 
+				/* Check whether the first strong character of a string
+				 * has right to left direction. This is the default base
+				 * direction of text in the Unicode bidi algorithm.
+				 */
+				static Bool	 IsRightToLeft(const String &);
+
 				/* Embed a string in LRE...PDF or RLE...PDF depending on
 				 * the direction of its first strong character, so it is
 				 * laid out independently of surrounding text, e.g. when

@@ -34,6 +34,10 @@ namespace smooth
 				Void		 SetRightToLeft(Bool);
 				Bool		 GetRightToLeft() const;
 
+				/* Get the base direction for drawing a line of text.
+				 */
+				Bool		 IsTextRightToLeft(const String &) const;
+
 				Int		 TranslateX(Int) const;
 				Int		 TranslateY(Int) const;
 				Point		 TranslatePoint(const Point &) const;
