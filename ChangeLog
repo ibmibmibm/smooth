@@ -12,6 +12,8 @@ dd.mm.yy hh:mm - smooth alpha 0.9.11
 - added Albanian, Azerbaijani, Georgian, Kazakh and Uzbek translations
 
 - windowgdi.cpp		- fixed IME pre-edit font size being too small
+- surfacecairobase.cpp	- fixed vertical offset of text drawn using fallback fonts
+			- fixed first letter of right to left text being cut off
 - bitmaphaiku.cpp	- fixed bitmap transparency issues
 - filedlg_gtk.cpp	- fixed GTK file dialog appearing in the background on X11 systems
 - timerposix.cpp	- fixed potential deadlocks when using POSIX timers with GLib/GTK

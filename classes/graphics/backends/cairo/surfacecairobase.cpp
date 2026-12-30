@@ -288,6 +288,12 @@ S::Int S::GUI::SurfaceCairoBase::SetText(const String &string, const Rect &iRect
 	pango_layout_set_font_description(layout, desc);
 	pango_font_description_free(desc);
 
+	/* Get the baseline of the selected font.
+	 */
+	pango_layout_set_text(layout, " ", -1);
+
+	int	 baseline = pango_layout_get_baseline(layout);
+
 	/* Draw text line by line.
 	 */
 	const Array<String>	&lines = string.Explode("\n");
@@ -318,9 +324,15 @@ S::Int S::GUI::SurfaceCairoBase::SetText(const String &string, const Rect &iRect
 
 		pango_layout_set_attributes(layout, attributes);
 
-		pango_layout_set_text(layout, String(line).Append(" ").ConvertTo("UTF-8"), -1);
+		pango_layout_set_text(layout, line.ConvertTo("UTF-8"), -1);
 
-		cairo_move_to(paintContext, tRect.left, tRect.top);
+		/* Fallback fonts used for characters missing in the selected font can
+		 * have a larger ascent. Align the line to the baseline of the selected
+		 * font, so such text is not moved down.
+		 */
+		Int	 offset = Math::Round(Float(baseline - pango_layout_get_baseline(layout)) / PANGO_SCALE);
+
+		cairo_move_to(paintContext, tRect.left, tRect.top + offset);
 		pango_cairo_show_layout(paintContext, layout);
 
 		pango_attr_list_unref(attributes);
